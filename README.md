@@ -1,39 +1,44 @@
-# 📚 API REST para Gerenciamento de Livros
+# Livros API
 
-API REST desenvolvida com Java e Spring Boot para gerenciamento de livros, permitindo realizar operações de cadastro, consulta, atualização e remoção de registros.
+API REST desenvolvida com Java e Spring Boot para gerenciamento de livros, permitindo operações CRUD completas com persistência de dados em MySQL.
 
-## 🚀 Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
-- Java 17+
+- Java 26
 - Spring Boot
-- Spring Web
+- Spring Data JPA
+- Hibernate
+- MySQL
 - Maven
-- Postman
 
-## 📋 Funcionalidades
+## Funcionalidades
 
+- Cadastrar livros
 - Listar todos os livros
 - Buscar livro por ID
-- Cadastrar um novo livro
 - Atualizar informações de um livro
-- Remover um livro
-- Geração automática de IDs
+- Remover livro
 
-## 🔗 Endpoints
+## Conceitos Aplicados
 
-| Método | Endpoint | Descrição |
-|------|------|------|
-| GET | /livros | Lista todos os livros |
-| GET | /livros/{id} | Busca um livro pelo ID |
-| POST | /livros | Adiciona um novo livro |
-| PUT | /livros/{id} | Atualiza um livro existente |
-| DELETE | /livros/{id} | Remove um livro |
+- REST APIs
+- CRUD
+- Injeção de Dependência
+- Spring Data JPA
+- Hibernate
+- Persistência de Dados
+- Repository Pattern
+- ResponseEntity
+- Optional
+- Arquitetura Controller → Repository
 
-## Exemplo de Requisição (POST)
+## Estrutura do Projeto
 
-```json
-{
-    "titulo": "Clean Code",
-    "autor": "Robert C. Martin",
-    "ano": 2008
-}
+```text
+Controller
+    ↓
+Repository
+    ↓
+Hibernate
+    ↓
+MySQL
