@@ -28,6 +28,23 @@ public class LivroService {
     }
 
     public Livro adicionarLivro(Livro livro) {
+
+        if (livro.getTitulo().isBlank()) {
+            return null;
+        }
+
+        if (livro.getAutor().isBlank()) {
+            return null;
+        }
+
+        if (livro.getAno() < 1450) {
+            return null;
+        }
+
+        if(livroRepository.existsByTitulo(livro.getTitulo())) {
+            return null;
+        }
+
         return livroRepository.save(livro);
     }
 

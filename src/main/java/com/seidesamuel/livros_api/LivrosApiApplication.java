@@ -7,7 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class LivrosApiApplication {
 
 	public static void main(String[] args) {
+
 		SpringApplication.run(LivrosApiApplication.class, args);
 	}
-
 }

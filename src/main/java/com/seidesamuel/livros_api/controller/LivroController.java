@@ -17,18 +17,26 @@ public class LivroController {
     private final LivroService livroService;
 
     public LivroController(LivroService livroService) {
+
         this.livroService = livroService;
     }
 
 
     @GetMapping
     public List<Livro> listarLivros() {
-       return livroService.listarLivros();
+
+        return livroService.listarLivros();
     }
 
     @PostMapping
-    public Livro adicionarLivro(@RequestBody Livro livro) {
-        return livroService.adicionarLivro(livro);
+    public ResponseEntity<Livro> adicionarLivro(@RequestBody Livro livro) {
+
+        Livro novoLivro = livroService.adicionarLivro(livro);
+
+        if (novoLivro != null) {
+            return ResponseEntity.ok(novoLivro);
+        }
+            return ResponseEntity.badRequest().build();
     }
 
     @GetMapping ("/{id}")
