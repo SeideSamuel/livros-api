@@ -1,5 +1,8 @@
 package com.seidesamuel.livros_api.service;
 
+import com.seidesamuel.livros_api.exceptions.LivroInvalidoException;
+import com.seidesamuel.livros_api.exceptions.LivroJaExisteException;
+import com.seidesamuel.livros_api.exceptions.LivroNaoEncontradoException;
 import com.seidesamuel.livros_api.model.Livro;
 import com.seidesamuel.livros_api.repository.LivroRepository;
 
@@ -24,25 +27,25 @@ public class LivroService {
         if(resultado.isPresent()) {
             return resultado.get();
         }
-        return null;
+        throw new LivroNaoEncontradoException("Livro não encontrado.");
     }
 
     public Livro adicionarLivro(Livro livro) {
 
         if (livro.getTitulo().isBlank()) {
-            return null;
+            throw new LivroInvalidoException("Título não pode ser vazio.");
         }
 
         if (livro.getAutor().isBlank()) {
-            return null;
+            throw new LivroInvalidoException("Autor não pode ser vazio");
         }
 
         if (livro.getAno() < 1450) {
-            return null;
+            throw new LivroInvalidoException("Ano menor do que permtido.");
         }
 
         if(livroRepository.existsByTitulo(livro.getTitulo())) {
-            return null;
+            throw new LivroJaExisteException("Livro já cadastrado.");
         }
 
         return livroRepository.save(livro);
@@ -67,17 +70,17 @@ public class LivroService {
             return livroRepository.save(livroExistente);
         }
 
-        return null;
+        throw new LivroNaoEncontradoException("Livro não encontrado.");
     }
 
 
-    public boolean removerLivro(Long id) {
+    public void removerLivro(Long id) {
 
         if(livroRepository.existsById(id)) {
-            livroRepository.deleteById(id);
 
-            return true;
+            livroRepository.deleteById(id);
+            return;
         }
-        return false;
+        throw new LivroNaoEncontradoException("Livro não encontrado");
     }
 }

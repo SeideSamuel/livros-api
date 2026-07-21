@@ -19,6 +19,7 @@ public class LivroController {
     public LivroController(LivroService livroService) {
 
         this.livroService = livroService;
+
     }
 
 
@@ -26,6 +27,7 @@ public class LivroController {
     public List<Livro> listarLivros() {
 
         return livroService.listarLivros();
+
     }
 
     @PostMapping
@@ -33,21 +35,17 @@ public class LivroController {
 
         Livro novoLivro = livroService.adicionarLivro(livro);
 
-        if (novoLivro != null) {
-            return ResponseEntity.ok(novoLivro);
-        }
-            return ResponseEntity.badRequest().build();
+        return ResponseEntity.ok(novoLivro);
+
     }
 
     @GetMapping ("/{id}")
     public ResponseEntity<Livro> buscarLivro(@PathVariable Long id) {
+
         Livro livro = livroService.buscarPorId(id);
 
-        if(livro != null) {
-            return ResponseEntity.ok(livro);
-        }
+        return ResponseEntity.ok(livro);
 
-        return ResponseEntity.notFound().build();
     }
 
     @PutMapping ("/{id}")
@@ -55,19 +53,16 @@ public class LivroController {
 
         Livro livroAtualizado = livroService.atualizarLivro(id, livro);
 
-        if(livroAtualizado != null) {
-            return ResponseEntity.ok(livroAtualizado);
-        }
-            return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(livroAtualizado);
+
     }
 
     @DeleteMapping ("/{id}")
     public ResponseEntity<Void> removerLivro(@PathVariable Long id) {
 
-        if(livroService.removerLivro(id)) {
-            return ResponseEntity.noContent().build();
-        }
+        livroService.removerLivro(id);
 
-            return ResponseEntity.notFound().build();
+        return ResponseEntity.noContent().build();
+
     }
 }
