@@ -1,4 +1,4 @@
-package com.seidesamuel.livros_api;
+package com.seidesamuel.livros_api.repository;
 
 import com.seidesamuel.livros_api.model.Livro;
 import org.springframework.data.jpa.repository.JpaRepository;

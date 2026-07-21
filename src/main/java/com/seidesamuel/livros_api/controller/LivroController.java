@@ -1,74 +1,65 @@
 package com.seidesamuel.livros_api.controller;
 
 
-import com.seidesamuel.livros_api.LivroRepository;
 import com.seidesamuel.livros_api.model.Livro;
+import com.seidesamuel.livros_api.service.LivroService;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
+
 
 @RestController
 @RequestMapping("/livros")
 public class LivroController {
 
-    private final LivroRepository livroRepository;
+    private final LivroService livroService;
 
-    public LivroController (LivroRepository livroRepository) {
-        this.livroRepository = livroRepository;
+    public LivroController(LivroService livroService) {
+        this.livroService = livroService;
     }
+
 
     @GetMapping
     public List<Livro> listarLivros() {
-       return livroRepository.findAll();
+       return livroService.listarLivros();
     }
 
     @PostMapping
     public Livro adicionarLivro(@RequestBody Livro livro) {
-        return livroRepository.save(livro);
+        return livroService.adicionarLivro(livro);
     }
 
     @GetMapping ("/{id}")
     public ResponseEntity<Livro> buscarLivro(@PathVariable Long id) {
+        Livro livro = livroService.buscarPorId(id);
 
-        Optional<Livro> resultado = livroRepository.findById(id);
-
-        if (resultado.isPresent()) {
-            return ResponseEntity.ok(resultado.get());
-        }
-        return  ResponseEntity.notFound().build();
-    }
-
-    @PutMapping ("/{id}")
-    public ResponseEntity<Livro> atualizarLivro(@PathVariable Long id, @RequestBody Livro livro) {
-
-        Optional<Livro> resultado = livroRepository.findById(id);
-
-        if(resultado.isPresent()) {
-
-            Livro livroExistente =  resultado.get();
-
-            livroExistente.setTitulo(livro.getTitulo());
-            livroExistente.setAutor(livro.getAutor());
-            livroExistente.setAno(livro.getAno());
-
-            livroRepository.save(livroExistente);
-
-            return ResponseEntity.ok(livroExistente);
+        if(livro != null) {
+            return ResponseEntity.ok(livro);
         }
 
         return ResponseEntity.notFound().build();
     }
 
+    @PutMapping ("/{id}")
+    public ResponseEntity<Livro> atualizarLivro(@PathVariable Long id, @RequestBody Livro livro) {
+
+        Livro livroAtualizado = livroService.atualizarLivro(id, livro);
+
+        if(livroAtualizado != null) {
+            return ResponseEntity.ok(livroAtualizado);
+        }
+            return ResponseEntity.notFound().build();
+    }
+
     @DeleteMapping ("/{id}")
     public ResponseEntity<Void> removerLivro(@PathVariable Long id) {
 
-        if(livroRepository.existsById(id)) {
-            livroRepository.deleteById(id);
-
+        if(livroService.removerLivro(id)) {
             return ResponseEntity.noContent().build();
         }
+
             return ResponseEntity.notFound().build();
     }
 }
