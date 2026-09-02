@@ -161,5 +161,5 @@ Este projeto faz parte da minha jornada de aprendizado em desenvolvimento Back-e
 
 ### Contato
 
-- LinkedIn: (adicione seu perfil)
+- LinkedIn: https://www.linkedin.com/in/samuel-marques-seidel-470491320/
 - GitHub: https://github.com/SeideSamuel
